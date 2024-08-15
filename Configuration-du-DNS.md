@@ -127,6 +127,10 @@ Ajout des lignes suivantes dans le fichier de zone puis redémarrage du conteneu
 inline-signing yes;
 dnssec-policy default;
 ```
+Signature de la zone avec la clé et la KSK : `dnssec-signzone -A -e 2024081500 -N INCREMENT -o l1-20.ephec-ti.be -t /home/oscar/Admin_II_2024/dnsConfig/l1-20.ephec-ti.be.zone /home/oscar/Admin_II_2024/dnsConfig/Kl1-20.ephec-ti.be.+008+01126.key /home/oscar/Admin_II_2024/dnsConfig/Kl1-20.ephec-ti.be.+008+38926.key`
+
+![image](https://github.com/user-attachments/assets/dafb39a0-eb65-436b-99a7-cc2c12dc1151)
+
 
 2.2 Validation de la clé publique via la zone parente
 
@@ -136,3 +140,16 @@ Récupération du DS record avec la commande `dnssec-fromkey <fichierCléPrivée
 
 2.3 Test de la sécurisation de la zone DNS
 
+<details><summary>Avec `dig` :</summary>
+<br> 
+
+![image](https://github.com/user-attachments/assets/d63aa064-f00f-487d-a6f7-b771083567bc)
+
+</details>
+
+<details><summary>Avec `delv`: </summary>
+<br>
+
+![image](https://github.com/user-attachments/assets/8643e886-6a42-460d-a38f-08cf6c8e3a53)
+
+</details>
