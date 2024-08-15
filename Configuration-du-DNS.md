@@ -1,6 +1,6 @@
 ## 1. Mise en place du serveur autoritaire
 
-### 1.1 Construction de l'image du serveur autoritaire
+### 1.1 Configuration du mode autoritaire
 
 Fichier named.conf : 
 ```
@@ -82,3 +82,57 @@ Sources :
 <br>
 
 Il n'est pas nécessaire de configurer une zone inverse pour le sous-domaine car les ips sont gérées par un tiers (ovh)
+</details>
+
+1.2 Construction d'une image pour le serveur autoritaire
+
+Fichier Dockerfile : 
+Celui-ci va permettre d'automatiser les différentes étapes faites précédemment en : 
+* Prenant l'image de bind9 choisie
+* Copiant les fichiers named.conf et de zone dans le conteneur
+* Démarrant le service bind avec les logs visibles via docker
+```
+
+FROM internetsystemsconsortium/bind9:9.18
+
+ADD named.conf /etc/bind/named.conf
+ADD l1-20.zone /etc/bind/l1-20.zone
+RUN chown -R bind:bind /etc/bind/
+
+CMD["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
+```
+
+1.3 Délégation de la zone : 
+
+```
+l1-20.ephec-ti.be      IN    NS    ns.l1-20.ephec-ti.be.
+ns.l1-20.ephec-ti.be.  IN    A     51.178.141.71
+```
+
+2. Sécurisation DNSSEC
+
+2.1 Génération des clés et signature de la zone 
+Génération des clés avec les commandes : 
+```
+dnssec-keygen -a RSASHA256 -b 2048 -n ZONE l1-20
+dnssec-keygen -f KSK -a RSASHA256 -b 2048 -n ZONE l1-20
+```
+Puis ajout des clés dans le <details><summary>fichier de zone</summary>
+<br> 
+![image](https://github.com/user-attachments/assets/2f61675e-b183-4514-b0ae-af256f36b34e)
+</details>
+Ajout des lignes suivantes dans le fichier de zone puis redémarrage du conteneur docker : 
+
+```
+inline-signing yes;
+dnssec-policy default;
+```
+
+2.2 Validation de la clé publique via la zone parente
+
+Récupération du DS record avec la commande `dnssec-fromkey <fichierCléPrivée>` : 
+
+`l1-20.ephec-ti.be. IN DS 45483 8 2 758E6DDE820F4B793F09A44FC8081CABA9696763114490D0EA6C714BD79BAC9C`
+
+2.3 Test de la sécurisation de la zone DNS
+
