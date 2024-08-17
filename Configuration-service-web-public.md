@@ -82,6 +82,6 @@ Récupération de l'adressi ip de la db :
 <details><summary>Vérification de la page products</summary>
 <br>
 
-![image](https://github.com/user-attachments/assets/c04413c0-c079-4fff-9d3d-efd5f45c28e9)
+![image](https://github.com/user-attachments/assets/1d8d5a32-1ade-4f6a-b662-99eb9a617a10)
 
 </details>
