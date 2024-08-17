@@ -62,7 +62,7 @@ Afin de vérifier la mise en place du container, la commande `dig` à été util
 <details><summary>Capture d'écran</summary>
 <br>
 
-<img width="457" alt="image" src="https://github.com/user-attachments/assets/3dcfb9a8-d75b-4f4e-9cf7-a4abb47dc386">
+![image](https://github.com/user-attachments/assets/6b881341-69d2-4bf5-b1ed-4bc7f3044dff)
 </details>
 
 
