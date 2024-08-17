@@ -96,7 +96,7 @@ Celui-ci va permettre d'automatiser les différentes étapes faites précédemme
 FROM internetsystemsconsortium/bind9:9.18
 
 ADD named.conf /etc/bind/named.conf
-ADD l1-20.zone /etc/bind/l1-20.zone
+ADD l1-20.zone /etc/bind/l1-20.ephec-ti.be.zone
 RUN chown -R bind:bind /etc/bind/
 
 CMD["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
