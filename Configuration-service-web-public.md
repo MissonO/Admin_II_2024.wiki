@@ -2,6 +2,9 @@ Travail dans un dossier `/web` dédié
 
 Lancement d'un conteneur nginx classique : 
 
+`docker run --name web -d -p 80:80 nginx`
+
+
 ```
 events {
 }
@@ -37,3 +40,13 @@ http {
     }
 }
 ```
+
+Lancement du container avec l'image personnalisée : 
+` docker run -d -p 80:80 --name web --mount type=bind,source=$(pwd)/html,target=/var/www/html/ nginx_perso`
+
+<details><summary>Verification du fonctionnement du site web</summary>
+<br>
+
+![image](https://github.com/user-attachments/assets/9011afec-be04-47f5-a9e4-8ec47f50e302)
+
+</details>
