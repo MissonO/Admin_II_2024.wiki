@@ -114,8 +114,8 @@ ns.l1-20.ephec-ti.be.  IN    A     51.178.141.71
 2.1 Génération des clés et signature de la zone 
 Génération des clés avec les commandes : 
 ```
-dnssec-keygen -a RSASHA256 -b 2048 -n ZONE l1-20
-dnssec-keygen -f KSK -a RSASHA256 -b 2048 -n ZONE l1-20
+dnssec-keygen -a RSASHA256 -b 2048 -n ZONE l1-20.ephec-ti.be
+dnssec-keygen -f KSK -a RSASHA256 -b 2048 -n ZONE l1-20.ephec-ti.be
 ```
 Puis ajout des clés dans le <details><summary>fichier de zone</summary>
 <br> 
