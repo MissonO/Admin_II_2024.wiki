@@ -50,3 +50,17 @@ Lancement du container avec l'image personnalisée :
 ![image](https://github.com/user-attachments/assets/9011afec-be04-47f5-a9e4-8ec47f50e302)
 
 </details>
+
+<details><summary>Verification des logs</summary>
+<br>
+
+![image](https://github.com/user-attachments/assets/3b26bb98-8537-4c41-9785-2dfd76bb1d98)
+
+</details>
+
+<details><summary>Vérification du blog en statique</summary>
+<br>
+
+![image](https://github.com/user-attachments/assets/884338d6-0fcc-423f-aa90-621016641e4b)
+
+</details>
