@@ -64,3 +64,24 @@ Lancement du container avec l'image personnalisée :
 ![image](https://github.com/user-attachments/assets/884338d6-0fcc-423f-aa90-621016641e4b)
 
 </details>
+
+## Installation de la db : 
+
+Récupération de l'adressi ip de la db : 
+
+![image](https://github.com/user-attachments/assets/569dfc94-a9e4-4199-b85a-ad99242e4f66)
+
+
+<details><summary>Vérification de la base de données </summary>
+<br>
+
+![image](https://github.com/user-attachments/assets/b894081c-da68-422e-9e0a-e3f57a31016e)
+
+</details>
+
+<details><summary>Vérification de la page products</summary>
+<br>
+
+![image](https://github.com/user-attachments/assets/c04413c0-c079-4fff-9d3d-efd5f45c28e9)
+
+</details>
