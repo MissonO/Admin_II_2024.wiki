@@ -54,7 +54,7 @@ docker run \
     -p 53:53/udp \
     -p 53:53/tcp \
     --mount type=bind,source=/home/oscar/Admin_II_2024/dnsConfig/named.conf,target=/etc/bind/named.conf \
-    --mount type=bind,source=/home/oscar/Admin_II_2024/dnsConfig/l1-20.zone,target=/etc/bind/l1-20.zone \
+    --mount type=bind,source=/home/oscar/Admin_II_2024/dnsConfig/l1-20.ephec-ti.be.zone,target=/etc/bind/l1-20.ephec-ti.be.zone \
     internetsystemsconsortium/bind9:9.18
 ```
 
