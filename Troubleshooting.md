@@ -6,7 +6,7 @@ Pour diagnostiquer les problèmes liés à la configuration de la signature DKIM
 
 * Logs du container Docker mailserver : 
 
-Les logs détaillés de container ont permis de comprendre certaines erreurs : `docker logs mailserver -f'
+Les logs détaillés de container ont permis de comprendre certaines erreurs : `docker logs mailserver -f`
 Ces résultats ont plusieurs fois étés envoyé en brut dans chatGpt afin de pouvoir ressortir des données plus facilement.
 
 * Commandes Linux et shell du container : 
@@ -23,7 +23,6 @@ L'outil en ligne à été utilisé afin de vérifié si la signature était pré
 La commande `dig` fut utilisée afin de connaitre les records du dns et vérifier que ceux-ci étaient fonctionnels. De plus un test était réalisé via le site `mxtoolbox.com`
 
 ## 2. Analyse des symptômes, identification et explication du problème
-Symptômes observés :
 
 Plusieurs problèmes sont survenus. Le premier concernait la signature dkim des emails envoyés depuis user@l1-20.ephec-ti.be, celle-ci n'était pas présente.
 Suite à plusieurs manipulations dont des changements dans les chemins d'accès, le message indiquant que le service opendkim ne pouvait pas accéder à la clé privée nécessaire pour signer les emails, entraînant des erreurs lors de l'envoi des mails, est apparut dans les logs de manière récurrente.
@@ -134,9 +133,11 @@ Celle-ci n'était pas appliquée aux emails.
 ## 3. Correction du problème et validation de la solution
 Étapes de correction :
 
-En premier lieu, les fichiers KeyTable, TrustedHosts et SigningTable devaient être modifiés afin de comprendre les bons chemins ainsi que les bons domaines, ceux-ci comprenaient une configuration pour user@example.com.
-Ensuite, les différents chemins dans les fichiers ainsi que le fichier compose.yaml utilisé afin de créer le container, furent vérifiés. Il fallait s'assurer que les fichiers nécessaires étaient bien montés dans le container. 
+1. Modification des fichiers de configuration DKIM :
+Les fichiers KeyTable, TrustedHosts, et SigningTable ont été modifiés pour s'assurer qu'ils pointaient vers les bons chemins et les bons domaines.
 
+2. Vérification des volumes et des chemins :
+Le fichier compose.yaml a été examiné pour vérifier que les fichiers nécessaires étaient bien montés dans le container.
 <details><summary>Volumes dans compose.yaml</summary>
 <br>
 
@@ -152,8 +153,8 @@ volumes:
 
 </details>
 
-Ces fichiers étaient présents dans le container, le bind mount était bien configuré, mais l'erreur de refus d'accès était toujours présente.
-Plusieurs essais ont étés réalisés en changeant les autorisations sur les différents fichiers et dossiers dans le container et hors du container mais l'erreur survenait toujours.
+3. Résolution des problèmes de permissions :
+Les permissions des fichiers et dossiers ont été modifiées pour garantir que le service opendkim pouvait accéder à la clé privée.
 
 <details><summary>Autorisations dans le container</summary>
 <br>
@@ -167,7 +168,8 @@ total 8
 
 </details>
 
-Finalement, il à été remarqué que le chemin dans le fichier KeyTable avait été mal écrit.
+4. Correction du chemin dans KeyTable :
+La version initiale du chemin dans KeyTable était incorrecte. Voici la correction :
 
 Version initiale : 
 `mail._domainkey.l1-20.ephec-ti.be l1-20.ephec-ti.be:mail:/tmp/docker-mailserver/opendkim/keys/l1-20.ephec-ti.be/mail.private`
@@ -175,7 +177,8 @@ Version initiale :
 Version modifiée : 
 `mail._domainkey.l1-20.ephec-ti.be l1-20.ephec-ti.be:mail:/etc/opendkim/keys/l1-20.ephec-ti.be/mail.private`
 
-Vérification de la procédure : 
+
+Vérification de la solution : 
 
 Les emails sont signés avec DKIM, afin de le vérifier, plusieurs mails ont été envoyés au service en ligne dkimvalidator : 
 <details><summary>Résultat</summary>
