@@ -1,3 +1,6 @@
+# Sécurisation du service web public
+### 1. Sauvegarde des données
+Il est essentiel de mettre en place un mécanisme de sauvegarde pour les données critiques, comme les fichiers de configuration ou les bases de données. Le fichier de backup est créé pour assurer la persistance des données en cas de problème avec les services ou les conteneurs Docker.
 <details><summary>Fichier de backup créé : </summary>
 <br>
 
@@ -5,7 +8,8 @@
 
 </details>
 
-
+### 2. Obtention et installation du certificat SSL
+La sécurisation des communications entre le serveur web et les utilisateurs est réalisée en obtenant un certificat SSL. Ce certificat assure que les données échangées sont cryptées et que le serveur web est authentifié.
 <details><summary>Certificat</summary>
 <br>
 
@@ -13,6 +17,8 @@
 
 </details>
 
+### 3. Configuration du pare-feu
+La configuration du pare-feu est une étape cruciale pour limiter les ports ouverts et restreindre les accès aux services nécessaires uniquement. Après l'installation du certificat SSL, les règles du pare-feu doivent être ajustées pour permettre le trafic sur les ports 80 (HTTP) et 443 (HTTPS).
 <details><summary>Changement pare feu ports</summary>
 <br> 
 
@@ -20,12 +26,18 @@
 
 </details>
 
-<details><summary>Site web en http apres certificats</summary> 
+### 4. Passage au HTTPS
+Une fois le certificat SSL installé, le site web passe du protocole HTTP au protocole HTTPS, assurant ainsi la confidentialité et l'intégrité des données échangées. Il est important de vérifier que le site est accessible en HTTPS et que les certificats sont correctement configurés.
+
+<details><summary>Site web en https après certificats</summary> 
 <br>
 
 ![image](https://github.com/user-attachments/assets/79746d1f-36c9-4538-b275-650ef6f4ec1d)
 
 </details>
+
+### 5. Utilisation de Certbot pour l'obtention et le renouvellement des certificats SSL
+Certbot est un outil automatisé utilisé pour obtenir et renouveler les certificats SSL via Let's Encrypt. Il simplifie le processus d'installation des certificats et de configuration du serveur web pour qu'il utilise HTTPS.
 
 <details><summary>Autorisation de cerbot</summary>
 <br>
@@ -34,12 +46,17 @@
 
 </details>
 
+Après l'exécution de Certbot, les certificats sont installés et configurés automatiquement. Il est recommandé de vérifier la configuration du serveur web après l'utilisation de Certbot pour s'assurer que tout fonctionne correctement.
+
 <details><summary>Apres certbot</summary>
 <br>
 
 ![image](https://github.com/user-attachments/assets/8c112528-b2c6-48f3-a46d-550f0b86895a)
 
 </details>
+
+### 6. Mise à jour du Dockerfile pour inclure Certbot
+Pour automatiser le processus d'installation des certificats lors du déploiement du conteneur Nginx, le Dockerfile est mis à jour pour inclure Certbot. Cela permet d'installer les certificats SSL dès la construction de l'image Docker.
 
 <details><summary>Mise a jour du Dockerfile :</summary>
 <br>
@@ -57,6 +74,8 @@ COPY nginx.conf /etc/nginx/nginx.conf
 
 </details>
 
+### 7. Obtention manuelle d'un certificat wildcard
+
 <details><summary>Certificat manuel</summary>
 <br> 
 
@@ -64,12 +83,16 @@ COPY nginx.conf /etc/nginx/nginx.conf
 
 </details>
 
+### 8. Sécurisation des sous-domaines
+
 <details><summary>Sécurisation du domaine (blog) :</summary> 
 <br>
 
 ![image](https://github.com/user-attachments/assets/233f00e5-2c87-4d25-b93f-2316ef390836)
 
 </details>
+
+### 9. Fichier docker-compose pour l'implémentation des services
 
 Fichier `docker-compose.yml` fonctionnel pour l'implémentation des services  
 
@@ -145,13 +168,11 @@ networks:
   db_net:
 ```
 
-## Sécurisation des données : 
+### 10. Sécurisation des données : isolation de la base de données
+Pour renforcer la sécurité, la base de données MariaDB est isolée dans un réseau distinct (db_net). Cela empêche tout accès direct depuis l'extérieur du conteneur Nginx, réduisant ainsi le risque d'attaques. Seuls les services autorisés peuvent interagir avec la base de données.
 
-### Isolation de la base de données : 
+Après avoir configuré cette isolation, il est important de vérifier que les tentatives d'accès à la base de données depuis le conteneur Nginx échouent.
 
-Deux réseaux ont été créés afin de ne pas laisser les communications avec l'extérieur accéder à la base de données dans le fichier `docker-compose.yml`
-
-Suite à cela on peux essayer d'entrer en contact avec la base de données depuis le container nginx, le résultat sera négatif : 
 <details><summary>Résultat</summary>
 <br>
 
