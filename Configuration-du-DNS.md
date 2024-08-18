@@ -2,6 +2,8 @@
 
 ### 1.1 Configuration du mode autoritaire
 
+Le fichier named.conf est la configuration principale de Bind9. Il spécifie des options générales pour le serveur DNS, notamment la désactivation de la récursion (pour empêcher que le serveur DNS ne résolve des noms externes, renforçant ainsi la sécurité) et l'interdiction du transfert de zone (pour éviter que les informations DNS ne soient dupliquées vers d'autres serveurs non autorisés).
+
 Fichier named.conf : 
 ```
 options {
@@ -22,6 +24,7 @@ zone "l1-20.ephec-ti.be." {
   };
 };
 ```
+Le fichier de zone l1-20.zone définit les enregistrements DNS pour la zone l1-20.ephec-ti.be. Ces enregistrements incluent le SOA (Start of Authority), les enregistrements de serveurs de noms (NS), et les adresses IP associées aux noms de machines (A records).
 
 Fichier de zone l1-20.zone : 
 ```
@@ -46,6 +49,8 @@ l1-20               IN  NS ns.l1-20.ephec-ti.be.
 ns.l1-20            IN  A   51.178.141.71
 
 ```
+
+Pour mettre en place le serveur DNS dans un container Docker, la commande suivante est utilisée. Elle monte les fichiers de configuration nécessaires dans le container et mappe les ports DNS standards (53) sur le VPS.
 
 Commande pour monter le container docker : 
 ```
@@ -81,7 +86,7 @@ Sources :
 <details><summary>Devez-vous configurer une zone inverse pour votre sous-domaine ? Pourquoi ?</summary>
 <br>
 
-Il n'est pas nécessaire de configurer une zone inverse pour le sous-domaine car les ips sont gérées par un tiers (ovh)
+Il n'est pas nécessaire de configurer une zone inverse pour le sous-domaine car les ips sont gérées par un tiers (ovh).
 </details>
 
 1.2 Construction d'une image pour le serveur autoritaire
@@ -104,6 +109,8 @@ CMD["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
 
 1.3 Délégation de la zone : 
 
+Pour rendre la zone accessible au reste du monde, il est nécessaire de déléguer la gestion de la zone l1-20.ephec-ti.be au serveur DNS autoritaire. Cela se fait en ajoutant un enregistrement NS pour le domaine et un enregistrement A (Glue Record) pour pointer vers l'adresse IP du serveur DNS.
+
 ```
 l1-20.ephec-ti.be      IN    NS    ns.l1-20.ephec-ti.be.
 ns.l1-20.ephec-ti.be.  IN    A     51.178.141.71
@@ -117,22 +124,24 @@ Génération des clés avec les commandes :
 dnssec-keygen -a RSASHA256 -b 2048 -n ZONE l1-20.ephec-ti.be
 dnssec-keygen -f KSK -a RSASHA256 -b 2048 -n ZONE l1-20.ephec-ti.be
 ```
-Puis ajout des clés dans le <details><summary>fichier de zone</summary>
-<br> 
-![image](https://github.com/user-attachments/assets/2f61675e-b183-4514-b0ae-af256f36b34e)
-</details>
-Ajout des lignes suivantes dans le fichier de zone puis redémarrage du conteneur docker : 
+
+Une fois les clés générées, elles doivent être ajoutées dans le fichier de zone et la signature de la zone doit être effectuée.
+
+Ajout des lignes suivantes dans le fichier de zone puis redémarrage du container Docker :
 
 ```
 inline-signing yes;
 dnssec-policy default;
 ```
+
 Signature de la zone avec la clé et la KSK : `dnssec-signzone -A -e 2024081500 -N INCREMENT -o l1-20.ephec-ti.be -t /home/oscar/Admin_II_2024/dnsConfig/l1-20.ephec-ti.be.zone /home/oscar/Admin_II_2024/dnsConfig/Kl1-20.ephec-ti.be.+008+01126.key /home/oscar/Admin_II_2024/dnsConfig/Kl1-20.ephec-ti.be.+008+38926.key`
 
 ![image](https://github.com/user-attachments/assets/dafb39a0-eb65-436b-99a7-cc2c12dc1151)
 
 
 2.2 Validation de la clé publique via la zone parente
+
+Pour assurer la chaîne de confiance, il est nécessaire de fournir un enregistrement DS à la zone parente. Cet enregistrement permet de valider la clé publique de la zone signée.
 
 Récupération du DS record avec la commande `dnssec-fromkey <fichierCléPrivée>` : 
 
