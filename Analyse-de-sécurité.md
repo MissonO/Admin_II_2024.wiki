@@ -1,5 +1,31 @@
 ## Hôte Docker (VPS)
 
+<details><summary>Scéma réseau</summary>
+<br>
+
+![image](https://github.com/user-attachments/assets/444b794b-08fb-4a72-b22a-159c7494eb13)
+
+</details>
+
+Pare-feu : 
+
+Connexions autorisées : 
+
+* De l'internet vesr nginx (port 80)
+Afin de pouvoir accéder au site internet.
+
+* De l'internet au dns
+
+* De nginx à php : 
+Transmet les requetes au serveur php.
+
+* De php a mariadb : 
+Php interagit avec la base de données afin de récupérer les produits.
+
+Connexions fermées : 
+
+Le réseau db est fermé de l'internet afin de réduire les risques d'attaques directes.
+
 ### 1. Identification des biens à protéger
 
 - Protéger les données (fichiers de configuration, bases de données, etc.)
