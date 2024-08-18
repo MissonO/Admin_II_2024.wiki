@@ -1,4 +1,18 @@
 # Mise en place du serveur web et des services associés
+
+## Liens vers les sites : 
+
+* [Web](https://www.l1-20.ephec-ti.be/)
+* [Blog](https://blog.l1-20.ephec-ti.be/)
+
+## Vidéo de présentation 
+
+<details><summary>Vidéo</summary>
+<br>
+
+[demoDns.webm](https://github.com/user-attachments/assets/9eb0ee52-66e4-45c8-aa4c-5d9331af0d70)
+
+</details>
 ### Travail dans un dossier /web dédié
 Pour organiser les fichiers et configurations liés au serveur web, travaillez dans un répertoire dédié appelé /web. Ce répertoire contiendra les configurations Nginx, les fichiers HTML, ainsi que tout autre fichier nécessaire pour la gestion du serveur web.
 
