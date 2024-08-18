@@ -1,5 +1,14 @@
 ## 1. Mise en place du serveur autoritaire
 
+## Vidéo de présentation 
+
+<details><summary>Vidéo</summary>
+<br>
+
+[demoDns.webm](https://github.com/user-attachments/assets/9eb0ee52-66e4-45c8-aa4c-5d9331af0d70)
+
+</details>
+
 ### 1.1 Configuration du mode autoritaire
 
 Le fichier named.conf est la configuration principale de Bind9. Il spécifie des options générales pour le serveur DNS, notamment la désactivation de la récursion (pour empêcher que le serveur DNS ne résolve des noms externes, renforçant ainsi la sécurité) et l'interdiction du transfert de zone (pour éviter que les informations DNS ne soient dupliquées vers d'autres serveurs non autorisés).
