@@ -1,5 +1,12 @@
 ## 1. Créer et publier une image Docker sur DockerHub
 
+<details><summary>Video</summary>
+<br>
+
+[Enregistrement-20240819_011139.webm](https://github.com/user-attachments/assets/08b7ebd5-860f-476e-acfb-6f3d9ab28448)
+
+</details>
+
 ### 1.1 Création de l'image Docker
 
 1. Créer un fichier `Dockerfile` avec le contenu suivant :
