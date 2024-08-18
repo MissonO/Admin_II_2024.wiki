@@ -1,5 +1,15 @@
 # Sécurisation du service mail
-###1. Ajout du MX dans la zone DNS
+
+## Vidéo de présentation 
+
+<details><summary>Vidéo</summary>
+<br>
+
+https://github.com/user-attachments/assets/574706bf-b196-42b4-87f6-7c4242bfb2df
+
+</details>
+
+### 1. Ajout du MX dans la zone DNS
 L'ajout d'un enregistrement MX dans la zone DNS permet de spécifier quel serveur est responsable de la réception des emails pour votre domaine. L'exemple ci-dessous montre l'ajout de l'enregistrement MX pour le serveur mail mail.l1-20.ephec-ti.be.
 ```
 ; Mail Server
