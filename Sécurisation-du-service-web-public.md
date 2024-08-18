@@ -1,4 +1,14 @@
 # Sécurisation du service web public
+
+## Vidéo de présentation 
+
+<details><summary>Vidéo</summary>
+<br>
+
+[demoDns.webm](https://github.com/user-attachments/assets/9eb0ee52-66e4-45c8-aa4c-5d9331af0d70)
+
+</details>
+
 ### 1. Sauvegarde des données
 Il est essentiel de mettre en place un mécanisme de sauvegarde pour les données critiques, comme les fichiers de configuration ou les bases de données. Le fichier de backup est créé pour assurer la persistance des données en cas de problème avec les services ou les conteneurs Docker.
 <details><summary>Fichier de backup créé : </summary>
